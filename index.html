@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Telugu Mock Test - Part 3</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f1f8e9; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #2e7d32, #66bb6a); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #c8e6c9; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #a5d6a7; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #2e7d32; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item { margin-bottom: 10px; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .option-item label:hover { background: #f1f8e9; border-color: #2e7d32; }
+        #submit-btn { width: 100%; padding: 15px; background: #2e7d32; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #2e7d32; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 20px; text-align: center; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Paper-1: తెలుగు (Telugu)</h1>
+        <p>Part 3: కాలాలు - కర్త, కర్మ, క్రియ - తెలుగు మెథడాలజీ</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #1b5e20; font-size: 1.2rem;">సమయం: 30:00</div>
+        <div id="q-counter">ప్రశ్నలు: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2 style="color: #2e7d32;">తెలుగు క్విజ్ Part 3 పూర్తయింది!</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">మళ్ళీ రాయండి</button>
+    </div>
+
+    <div class="footer">
+        <p><strong>Prepared by: A Muninder Raju</strong></p>
+        <p>GHM CHINCHOLI B, District Nirmal</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "'రాముడు బంతిని ఆడుతున్నాడు' - ఈ వాక్యం ఏ కాలానికి చెందినది? | Which Tense is 'Ramudu is playing with a ball'?",
+            options: ["భూతకాలం", "వర్తమాన కాలం", "భవిష్యత్ కాలం", "తద్ధర్మ కాలం"],
+            correct: 1
+        },
+        {
+            q: "'సీత రేపు వస్తుంది' - ఇది ఏ కాలం? | 'Sita will come tomorrow' - Which tense?",
+            options: ["భూతకాలం", "వర్తమాన కాలం", "భవిష్యత్ కాలం", "ఏదీ కాదు"],
+            correct: 2
+        },
+        {
+            q: "'నేను పాఠం చదివాను' - ఇది ఏ కాలం? | 'I read the lesson' - Which tense?",
+            options: ["భూతకాలం", "వర్తమాన కాలం", "భవిష్యత్ కాలం", "తద్ధర్మ కాలం"],
+            correct: 0
+        },
+        {
+            q: "సూర్యుడు తూర్పున ఉదయిస్తాడు' - ఇది ఏ కాలం? | 'Sun rises in the East' - Which tense?",
+            options: ["భూతకాలం", "వర్తమాన కాలం", "భవిష్యత్ కాలం", "తద్ధర్మ కాలం"],
+            correct: 3
+        },
+        {
+            q: "'రాముడు పాఠం చదివాడు' - ఈ వాక్యంలో 'కర్త' ఎవరు? | Who is the 'Kartha' (Subject) in this sentence?",
+            options: ["రాముడు", "పాఠం", "చదివాడు", "ఎవరూ లేరు"],
+            correct: 0
+        },
+        {
+            q: "'రాముడు పాఠం చదివాడు' - ఈ వాక్యంలో 'కర్మ' ఏది? | Which is the 'Karma' (Object)?",
+            options: ["రాముడు", "పాఠం", "చదివాడు", "ఏదీ కాదు"],
+            correct: 1
+        },
+        {
+            q: "'రాముడు పాఠం చదివాడు' - ఈ వాక్యంలో 'క్రియ' ఏది? | Which is the 'Kriya' (Verb)?",
+            options: ["రాముడు", "పాఠం", "చదివాడు", "రాముడు పాఠం"],
+            correct: 2
+        },
+        {
+            q: "పనిని తెలియజేసే పదాన్ని ఏమంటారు? | What do you call a word that describes an action?",
+            options: ["నామవాచకం", "సర్వనామం", "విశేషణం", "క్రియ"],
+            correct: 3
+        },
+        {
+            q: "భాషా నైపుణ్యాలలో మొదటిది ఏది? | Which is the first among language skills (LSRW)?",
+            options: ["శ్రవణం (Listening)", "భాషణం (Speaking)", "పఠనం (Reading)", "లేఖనం (Writing)"],
+            correct: 0
+        },
+        {
+            q: "భాషా నైపుణ్యాలలో చివరిది ఏది? | Which is the last among language skills?",
+            options: ["శ్రవణం", "భాషణం", "పఠనం", "లేఖనం (Writing)"],
+            correct: 3
+        },
+        {
+            q: "ప్రాథమిక స్థాయిలో మాతృభాష బోధన ప్రధాన ఉద్దేశ్యం? | Main objective of Mother Tongue teaching at Primary level?",
+            options: ["పరీక్షల్లో పాస్ చేయడం", "భావ వ్యక్తీకరణ సామర్థ్యం పెంచడం | Ability to express feelings", "బట్టీ పట్టించడం", "హిందీ నేర్పడం"],
+            correct: 1
+        },
+        {
+            q: "క్రింది వాటిలో 'గ్రహణ నైపుణ్యం' (Receptive Skill) ఏది? | Which is a Receptive Skill?",
+            options: ["భాషణం", "లేఖనం", "శ్రవణం", "పైవన్నీ"],
+            correct: 2
+        },
+        {
+            q: "క్రింది వాటిలో 'ఉత్పాదక నైపుణ్యం' (Productive Skill) ఏది? | Which is a Productive Skill?",
+            options: ["శ్రవణం", "పఠనం", "భాషణం", "ఏదీ కాదు"],
+            correct: 2
+        },
+        {
+            q: "మౌన పఠనం (Silent Reading) వల్ల కలిగే ప్రయోజనం? | Benefit of Silent Reading?",
+            options: ["శబ్దం రాదు", "విషయాన్ని వేగంగా గ్రహించవచ్చు | Faster comprehension", "నిద్ర వస్తుంది", "ఏదీ కాదు"],
+            correct: 1
+        },
+        {
+            q: "ఉపాధ్యాయుడు చదివి వినిపించడాన్ని ఏమంటారు? | Teacher reading aloud is called?",
+            options: ["ఆదర్శ పఠనం | Ideal Reading", "ప్రకాశ పఠనం", "మౌన పఠనం", "వార్తా పఠనం"],
+            correct: 0
+        },
+        {
+            q: "విద్యార్థులు ఉపాధ్యాయుని అనుసరిస్తూ చదవడాన్ని ఏమంటారు? | Students reading after the teacher is?",
+            options: ["అనుపఠనం | Follow-up reading", "ఆదర్శ పఠనం", "వ్యక్తిగత పఠనం", "మౌన పఠనం"],
+            correct: 0
+        },
+        {
+            q: "శతక పద్యాల బోధనలో ప్రధానమైనది? | Most important in Shataka poem teaching?",
+            options: ["కథ", "నైతిక విలువలు | Moral Values", "రాజకీయాలు", "వ్యాకరణం"],
+            correct: 1
+        },
+        {
+            q: "'ప్రకాశ పఠనం' (Loud Reading) ఏ దశలో ఎక్కువగా అవసరం? | At which stage is Loud Reading most needed?",
+            options: ["ప్రాథమిక దశ | Primary stage", "ఉన్నత దశ", "కళాశాల దశ", "పరిశోధన దశ"],
+            correct: 0
+        },
+        {
+            q: "భాషకు పునాది వంటిది ఏది? | What is like the foundation of a language?",
+            options: ["వ్యాకరణం", "శబ్ద కోశం", "శ్రవణం | Listening", "లేఖనం"],
+            correct: 2
+        },
+        {
+            q: "లిపి లేని భాష ఏది? | Which language has no script among these?",
+            options: ["తెలుగు", "హిందీ", "సవర/కోయ (Tribal languages)", "ఇంగ్లీష్"],
+            correct: 2
+        },
+        {
+            q: "'వచనం' అంటే ఏమిటి? | What does 'Vachanam' mean in Telugu?",
+            options: ["మాట", "సంఖ్య | Number", "రావడం", "వెళ్లడం"],
+            correct: 1
+        },
+        {
+            q: "తెలుగులో 'వచనాలు' ఎన్ని రకాలు? | How many types of Vachanalu are in Telugu?",
+            options: ["1", "2", "3", "4"],
+            correct: 1
+        },
+        {
+            q: "'పుస్తకాలు' - ఇది ఏ వచనం? | 'Books' - Which Vachanam?",
+            options: ["ఏకవచనం", "బహువచనం", "ద్వివచనం", "ఏదీ కాదు"],
+            correct: 1
+        },
+        {
+            q: "'పాలు, నీళ్ళు' వంటి పదాలు ఎల్లప్పుడూ ఏ వచనంలో ఉంటాయి? | Words like Milk, Water are always in?",
+            options: ["ఏకవచనం", "బహువచనం | Nitya Bahuvachanam", "ద్వివచనం", "స్త్రీ లింగం"],
+            correct: 1
+        },
+        {
+            q: "'ప్రకృతి - వికృతి' లలో 'చంద్రుడు' కి వికృతి? | Vikruti for 'Chandrudu'?",
+            options: ["సూర్యుడు", "చందమామ", "చందురుడు", "నింగి"],
+            correct: 2
+        },
+        {
+            q: "'కవి' పదానికి స్త్రీ లింగం ఏది? | Feminine form of 'Kavi'?",
+            options: ["కవయిత్రి", "కవయిత్రిణి", "లేఖిని", "ఏదీ కాదు"],
+            correct: 0
+        },
+        {
+            q: "బోధనోపకరణం (TLM) ఉపయోగిస్తే అభ్యసనం ఎలా ఉంటుంది? | How is learning with TLM?",
+            options: ["కష్టంగా ఉంటుంది", "ఆసక్తికరంగా, శాశ్వతంగా ఉంటుంది | Interesting and Permanent", "మర్చిపోతాము", "సమయం వృధా"],
+            correct: 1
+        },
+        {
+            q: "తెలుగులో మొదటి వ్యాకరణ గ్రంథం ఏది? | First grammar book in Telugu?",
+            options: ["బాల వ్యాకరణం", "ఆంధ్ర శబ్ద చింతామణి", "ప్రౌఢ వ్యాకరణం", "నిఘంటువు"],
+            correct: 1
+        },
+        {
+            q: "పిల్లల భాషా వికాసానికి తోడ్పడేది? | What helps in child's language development?",
+            options: ["వ్యాసాలు రాయడం", "కథలు, పాటలు వినడం మరియు పాడటం | Listening/Singing stories/songs", "కేవలం హోంవర్క్ చేయడం", "మౌనంగా ఉండటం"],
+            correct: 1
+        },
+        {
+            q: "'బాల వ్యాకరణం' రచించినది ఎవరు? | Who wrote Bala Vyakaranam?",
+            options: ["నన్నయ", "తిక్కన", "పరవస్తు చిన్నయసూరి", "గిడుగు రామమూర్తి"],
+            correct: 2
+        }
+    ];
+
+    let timer;
+    let timeLeft = 1800;
+
+    function startTimer() {
+        timer = setInterval(() => {
+            timeLeft--;
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById('timer').innerText = `సమయం: ${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            if (timeLeft <= 0) { clearInterval(timer); submitQuiz(); }
+        }, 1000);
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${index + 1}. ${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        clearInterval(timer);
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Q${index + 1}:</strong> ${q.q}</p>
+                <p>మీ సమాధానం: ${userAns === -1 ? 'గుర్తించలేదు' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">సరైన సమాధానం: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+
+    window.onload = () => { renderQuestions(); startTimer(); };
+</script>
+</body>
+</html>
